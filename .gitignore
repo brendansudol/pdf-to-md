@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.egg-info/
+spec.md
+pdf_md_out/
+*_md/
+runs/
