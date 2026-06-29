@@ -20,4 +20,4 @@ dependencies = [
 pdf-to-md = "pdf_to_md:main"
 
 [tool.setuptools]
-py-modules = ["pdf_to_md", "pdf_vision_to_md"]
+py-modules = ["pdf_to_md"]
