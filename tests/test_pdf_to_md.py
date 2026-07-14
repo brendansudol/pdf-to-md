@@ -125,6 +125,25 @@ def test_response_to_text_prefers_output_text() -> None:
     assert response_to_text(Response()) == "hello"
 
 
+def test_response_to_text_rejects_empty_response_instead_of_serializing_it() -> None:
+    class EmptyText:
+        type = "output_text"
+        text = ""
+
+    class Message:
+        content = [EmptyText()]
+
+    class Response:
+        output_text = ""
+        output = [Message()]
+
+        def __str__(self) -> str:
+            return "Response(id='secret-response-object')"
+
+    with pytest.raises(ValueError, match="no transcription text"):
+        response_to_text(Response())
+
+
 def test_response_to_usage_serializes_sdk_objects() -> None:
     class Usage:
         def model_dump(self, exclude_none: bool = False) -> dict[str, object]:
