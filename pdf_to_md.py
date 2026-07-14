@@ -61,6 +61,7 @@ Rules:
   [Figure: brief description of visible figure, plus any readable labels/text]
 - Remove repeated page headers/footers only if they are clearly not part of the paper body.
 - Do not include page numbers unless they are necessary for citations or footnotes.
+- If no meaningful document content is visible, output exactly: [No document content on this page.]
 - Do not wrap the answer in code fences.
 - Output Markdown only.
 """
@@ -131,6 +132,7 @@ Previous page ended with this text. Use it only to avoid duplicating or breaking
 
 {tail_note}
 
+If the page has no meaningful document content, return exactly: [No document content on this page.]
 Return only the Markdown transcription for this page.
 """
 
@@ -252,7 +254,7 @@ def response_to_text(response: Any) -> str:
     if chunks:
         return "".join(chunks).strip()
 
-    return str(response).strip()
+    raise ValueError("Model response contained no transcription text")
 
 
 def to_jsonable(value: Any) -> Any:
